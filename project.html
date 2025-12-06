@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+       
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(1000deg, rgb(111, 171, 175) 0%, rgb(42, 57, 65) 100%);
+        }
+
+        .first {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            background-color: rgb(78, 71, 71);
+            height: 80px;
+            width: auto;
+            padding: 0px;
+            margin-top: 0px;
+            font-style: italic;
+            font-size: 40px;
+            font-weight: 200;
+
+        }
+
+        .paar {
+            margin-left: 40px;
+        }
+
+        .logoIcon {
+            font-size: 30px;
+            color: aliceblue;
+        }
+
+        .second {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+        }
+
+        .color1 {
+            height: 17px;
+            width: 22px;
+            background-color: rgb(182, 68, 106);
+            border-radius: 10%;
+
+        }
+
+        .color2 {
+            height: 17px;
+            width: 22px;
+            background-color: rgb(31, 206, 101);
+            border-radius: 10%;
+        }
+
+        .color3 {
+            height: 17px;
+            width: 22px;
+            background-color: rgb(16, 56, 158);
+            border-radius: 10%;
+        }
+
+        .color4 {
+            height: 17px;
+            width: 22px;
+            background-color: rgb(101, 90, 95);
+            border-radius: 10%;
+        }
+
+        .color-filter {
+            display: flex;
+            justify-content: space-evenly;
+            width: 150px;
+
+
+
+        }
+        .color-filter:hover {
+           
+            transform: scale(1.059)
+            
+        }
+
+        .taskbox {
+            display: flex;
+            justify-content: space-evenly;
+            font-size: medium;
+            width: 200px;
+            margin-bottom: 10px;
+
+        }
+
+        .innerbox {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: green;
+            width: 80px;
+            height: 50px;
+            border-radius: 10%;
+        }
+
+        .innerbox:hover {
+            transform: scale(1.059)
+        }
+
+        .morebox:hover {
+            transform: scale(1.059)
+        }
+
+        .morebox {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: red;
+            width: 80px;
+            height: 50px;
+            border-radius: 10%;
+        }
+
+        .ticketcontent {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            margin: 0 auto;
+            max-width: 1400px;
+        }
+.inside:hover{
+    transform:scale(1.058)
+}
+        .tickets {
+            position: relative;
+            border-radius: 10px;
+            padding: 1rem, 1.5rem, 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: rgb(32, 10, 10);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: white;
+            width: auto;
+            height: auto;
+
+        }
+
+        .ticketcolor {
+            /* background-color: rgb(116, 30, 42); */
+            height: 6px;
+            border-radius: 10px;
+
+            /* padding: 4px;
+            width: auto; */
+
+        }
+
+        .ticketarea {
+            padding: 0.5rem 1.5rem 1.5rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            min-height: 80px;
+            word-wrap: break-word;
+            border: none;
+            outline: none;
+            background: transparent;
+            resize: none;
+
+
+        }
+
+        .ticketlock:hover {
+            color: black;
+            background: rgb(250, 250, 250);
+            transform: scale(1.1);
+
+        }
+
+        .ticketlock {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1rem;
+            padding: 0.5rem;
+            border-radius: 50%;
+
+        }
+
+        .modal-cont {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 750px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-cont::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: -1;
+}
+
+        .modal-header {
+            padding: 2rem 2rem 1rem;
+            background: linear-gradient(135deg, #122636 0%, #9e80bc 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .textArea-cont {
+            width: 100%;
+            min-height: 140px;
+            padding: 2rem;
+            border: none;
+            outline: none;
+            font-size: 1.1rem;
+            font-family: inherit;
+            line-height: 1.6;
+            resize: none;
+            background: #fafbfc;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+         .textArea-cont::placeholder {
+            color: var(--text-secondary);
+            font-style: italic;
+        } 
+
+        .textArea-cont:focus {
+            background: #f8fafc;
+            box-shadow: inset 0 0 0 2px rgba(102, 126, 234, 0.1);
+        }
+
+        .priority-colors-container {
+            padding: 2rem;
+            background: white;
+        }
+
+        .priority-label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .priority-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .priority-color {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 70px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+         .priority-color:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        } 
+
+        .priority-color.active {
+            border-color: #030922;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2), 0 8px 25px rgba(0, 0, 0, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .priority-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .modal-footer {
+            text-align: center;
+            padding-bottom: 0.5rem;
+        }
+
+        .modal-footer small {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        kbd {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin: 0 0.2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+    .toolbox-cont {
+        flex-direction: column;
+        height: auto;
+        padding: 1rem;
+        gap: 1rem;
+    }
+    
+    .brand-section,
+    .toolbox-priority-cont,
+    .action-btn-cont {
+        flex: none;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .main-cont {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+    
+    .modal-cont {
+        display:flex;
+        justify-content: space-evenly;
+        color:#030922;
+        width: 95%;
+        margin: 1rem;
+        border-radius: 16px;
+    }
+    
+    .priority-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .btn-text {
+        display: none;
+    }
+    
+    .modal-header {
+        display:flex;
+        background: #030922;
+        color:#030922;
+        padding: 1.5rem 1.5rem 1rem;
+    }
+    
+    .modal-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .textArea-cont {
+        padding: 1.5rem;
+        min-height: 120px;
+    }
+    
+    .priority-colors-container {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .color-filters {
+        flex-wrap: wrap;
+    }
+    
+    .color {
+        height: 35px;
+        width: 35px;
+    }
+    
+    .toolbox-priority-cont {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+} 
+
+       
+         @keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+        .ticket-cont {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        
+        .due-date-row {
+            padding: 1rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+       
+        .due-label {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        
+        .due-date-input {
+            padding: 0.6rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: #ffffff;
+            color: var(--text-primary);
+            width: 100%;
+        }
+
+        .modal-cont::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: -1;
+}
+.lightpink{
+    background-color: rgb(182, 68, 106);
+}
+.lightgreen{
+    background-color: rgb(31, 206, 101);
+}
+.lightblue{
+    background-color:rgb(16, 56, 158) ;
+}
+.black{
+    background-color:rgb(101, 90, 95) ;
+}
+.selected-ticket {
+    border: 3px solid red;
+    transform: scale(1.03);
+}
+.hello:hover{
+    transform:scale(1.03)
+}
+
+    </style>
+</head>
+
+<body>
+   <audio id="dingsound" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" preload="auto"></audio>
+
+    <div class="first">
+        <div class="inner">
+            <div class="inside">
+                <h5 class="paar"><i class="fa-brands fa-bitbucket"></i>
+                  <b> To-Do List</b>  </h5>
+            </div>
+        </div>
+
+        <div class="second"><span>
+                <h6 class="hello">Descending Priority :</h6>
+            </span>
+            <div class="color-filter">
+                <div class="color1"></div>
+                <div class="color2"></div>
+                <div class="color3"></div>
+                <div class="color4"></div>
+            </div>
+        </div>
+
+        <div class="taskbox">
+            <div class="innerbox">
+                Task<i class="fa-solid fa-plus"></i>
+            </div>
+            <div class="morebox">
+                Delete<i class="fa-solid fa-delete-left"></i>
+            </div>
+        </div>
+    </div>
+   
+    <div class="ticketcontent">
+       
+
+    </div>
+    <div class="modal-cont">
+        <div class="modal-header">
+            <h2><strong>Generate New Task </strong></h2>
+            <p>Enter your task details and select a priority level</p>
+        </div>
+
+        <textarea class="textArea-cont" placeholder="Enter your task description..."></textarea>
+
+        <div class="priority-colors-container">
+            <span class="priority-label">Click Priority:</span>
+            <div class="priority-grid">
+                <div class="lightpink priority-color active" title="High Priority">
+                    <span>High</span>
+                </div>
+                <div class="lightgreen priority-color" title="Medium Priority">
+                    <span>Med.</span>
+                </div>
+                <div class="lightblue priority-color" title="Low Priority">
+                    <span>Low</span>
+                </div>
+                <div class="black priority-color" title="Critical">
+                    <span>Crictical</span>
+                </div>
+            </div>
+            <div class="due-date-row">
+                <label for="dueDate" class="due-label">Due date</label>
+                <input id="dueDate" class="due-date-input" type="date" />
+               
+            </div>
+            <div class="modal-footer">
+                <small>Press <kbd>Enter</kbd> to create task</small>
+            </div>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+
+
+
+</body>
+
+</body>
+
+</html>
